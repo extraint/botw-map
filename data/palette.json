@@ -1,0 +1,110 @@
+{
+  "note": "First pass. surface = top block, sub = the 3 blocks under it. Region overrides win over class defaults. No snow in Eldin.",
+  "sea_level": 62,
+  "classes": {
+    "grass": {
+      "surface": "grass_block",
+      "sub": "dirt",
+      "base": 68
+    },
+    "yellowgr": {
+      "surface": "grass_block",
+      "sub": "dirt",
+      "base": 66
+    },
+    "forest": {
+      "surface": "moss_block",
+      "sub": "dirt",
+      "base": 70
+    },
+    "sand": {
+      "surface": "sand",
+      "sub": "sandstone",
+      "base": 65
+    },
+    "rock": {
+      "surface": "stone",
+      "sub": "stone",
+      "base": 85
+    },
+    "palerock": {
+      "surface": "andesite",
+      "sub": "stone",
+      "base": 80
+    },
+    "orange": {
+      "surface": "terracotta",
+      "sub": "terracotta",
+      "base": 88
+    },
+    "brown": {
+      "surface": "coarse_dirt",
+      "sub": "dirt",
+      "base": 95
+    },
+    "brown2": {
+      "surface": "coarse_dirt",
+      "sub": "dirt",
+      "base": 90
+    },
+    "snow": {
+      "surface": "snow_block",
+      "sub": "stone",
+      "base": 105
+    },
+    "sea": {
+      "surface": "sand",
+      "sub": "sand",
+      "base": 54
+    },
+    "outside": {
+      "surface": "gravel",
+      "sub": "sand",
+      "base": 54
+    }
+  },
+  "region_overrides": {
+    "eldin": {
+      "orange": {
+        "surface": "blackstone",
+        "sub": "basalt"
+      },
+      "brown": {
+        "surface": "basalt",
+        "sub": "blackstone"
+      },
+      "brown2": {
+        "surface": "basalt",
+        "sub": "blackstone"
+      },
+      "snow": {
+        "surface": "stone",
+        "sub": "stone"
+      },
+      "grass": {
+        "surface": "grass_block",
+        "sub": "dirt"
+      }
+    },
+    "gerudo_desert": {
+      "orange": {
+        "surface": "red_sandstone",
+        "sub": "red_sandstone"
+      },
+      "brown": {
+        "surface": "terracotta",
+        "sub": "terracotta"
+      }
+    },
+    "gerudo_highlands": {
+      "orange": {
+        "surface": "red_sandstone",
+        "sub": "red_sandstone"
+      },
+      "brown": {
+        "surface": "terracotta",
+        "sub": "terracotta"
+      }
+    }
+  }
+}

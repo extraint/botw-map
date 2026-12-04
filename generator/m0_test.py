@@ -38,7 +38,12 @@ def build(out):
     print("chunks written:", w.save())
 
 
-def verify(server_dir, world, java):
+def verify(server_dir, world, java, checks_json=None):
+    global CHECKS
+    if checks_json:
+        import json
+        CHECKS = [(x, y, z, b, True) for x, y, z, b in json.load(open(checks_json))]
+        CHECKS += [(x, y + 5, z, "minecraft:stone", False) for x, y, z, b in json.load(open(checks_json))[:3]]
     name = "botw_m0"
     dst = os.path.join(server_dir, name)
     shutil.rmtree(dst, ignore_errors=True)
@@ -46,9 +51,6 @@ def verify(server_dir, world, java):
     with open(os.path.join(server_dir, "server.properties"), "w") as f:
         f.write(f"level-name={name}\nonline-mode=false\nserver-port=25598\nview-distance=4\n"
                 "simulation-distance=4\nmax-tick-time=-1\nspawn-protection=0\n")
-    cmds = ["forceload add 0 0 63 63"]
-    for x, y, z, b, _ in CHECKS:
-        cmds.append(f"execute if block {x} {y} {z} {b}")
     p = subprocess.Popen([java, "-Xmx1500M", "-jar", "server.jar", "nogui"], cwd=server_dir,
                          stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     out = []
@@ -62,7 +64,9 @@ def verify(server_dir, world, java):
         return False
     if not wait_for(r"Done \(", 150):
         p.kill(); print("server never finished starting"); print("".join(out[-30:])); return 1
-    p.stdin.write("forceload add 0 0 63 63\n"); p.stdin.flush(); time.sleep(6)
+    for c in CHECKS:  # load each chunk we need (forceload is capped per command)
+        p.stdin.write(f"forceload add {c[0]} {c[2]}\n")
+    p.stdin.flush(); time.sleep(20)
     results = []
     for (x, y, z, b, expect) in CHECKS:
         n = len(out)
@@ -90,4 +94,4 @@ def verify(server_dir, world, java):
 
 if __name__ == "__main__":
     if sys.argv[1] == "build": build(sys.argv[2])
-    else: sys.exit(verify(*sys.argv[2:5]))
+    else: sys.exit(verify(*sys.argv[2:6]))

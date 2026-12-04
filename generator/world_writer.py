@@ -111,6 +111,23 @@ class World:
                     sec = ch.section(sy).reshape(16, 16, 16)  # [y][z][x]
                     sec[ly1:ly2 + 1, lz1:lz2 + 1, lx1:lx2 + 1] = bid
 
+    def paint_chunk(self, cx, cz, top, top_id, sub_id, sea_level, water="minecraft:water"):
+        """Fill one chunk column-wise: bedrock, stone, 3 'sub' blocks, a surface block, water up to sea level.
+
+        top, top_id, sub_id are 16x16 arrays indexed [z][x]; ids come from ``self._id``.
+        """
+        ys = np.arange(MIN_Y, MIN_Y + HEIGHT)[:, None, None]          # [y,1,1]
+        top = top.astype(int)[None]; ti = top_id[None]; si = sub_id[None]
+        col = np.zeros((HEIGHT, 16, 16), np.uint16)
+        col[ys <= top - 4] = self._id("minecraft:stone")
+        col = np.where((ys > top - 4) & (ys < top), si, col)
+        col = np.where(ys == top, ti, col)
+        col = np.where((ys > top) & (ys <= sea_level), self._id(water), col)
+        col[0] = self._id("minecraft:bedrock")
+        ch = self._chunk(cx, cz)
+        for k in range(N_SECTIONS):
+            ch.sections[MIN_SECTION + k] = col[k * 16:(k + 1) * 16].reshape(4096).astype(np.uint16)
+
     def get_block(self, x, y, z):
         c = self.chunks.get((x >> 4, z >> 4))
         if c is None or (y >> 4) not in c.sections:
