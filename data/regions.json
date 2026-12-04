@@ -1,0 +1,273 @@
+{
+  "source_size_px": [
+    498,
+    401
+  ],
+  "note": "Masks traced from a reference map; scale (blocks per px) is still undecided.",
+  "terrain_classes": [
+    "sea",
+    "outside",
+    "sand",
+    "grass",
+    "forest",
+    "rock",
+    "orange",
+    "brown",
+    "brown2",
+    "snow",
+    "palerock",
+    "yellowgr"
+  ],
+  "region_ids": [
+    "none",
+    "hebra",
+    "great_hyrule_forest",
+    "eldin",
+    "akkala",
+    "lanayru",
+    "necluda",
+    "faron",
+    "hyrule_field",
+    "hyrule_ridge",
+    "gerudo_highlands",
+    "gerudo_desert"
+  ],
+  "region_seeds": {
+    "hebra": {
+      "x": 115,
+      "y": 100,
+      "weight": 1.15
+    },
+    "great_hyrule_forest": {
+      "x": 260,
+      "y": 108,
+      "weight": 0.75
+    },
+    "eldin": {
+      "x": 345,
+      "y": 100,
+      "weight": 1.05
+    },
+    "akkala": {
+      "x": 420,
+      "y": 135,
+      "weight": 0.8
+    },
+    "lanayru": {
+      "x": 365,
+      "y": 205,
+      "weight": 0.95
+    },
+    "necluda": {
+      "x": 405,
+      "y": 285,
+      "weight": 0.8
+    },
+    "faron": {
+      "x": 300,
+      "y": 320,
+      "weight": 0.85
+    },
+    "hyrule_field": {
+      "x": 250,
+      "y": 235,
+      "weight": 1.1
+    },
+    "hyrule_ridge": {
+      "x": 135,
+      "y": 170,
+      "weight": 0.85
+    },
+    "gerudo_highlands": {
+      "x": 85,
+      "y": 235,
+      "weight": 0.9
+    },
+    "gerudo_desert": {
+      "x": 85,
+      "y": 350,
+      "weight": 1.1
+    }
+  },
+  "land_pixels": 130791,
+  "regions": {
+    "hebra": {
+      "pixels": 14771,
+      "terrain_pixels": {
+        "sea": 337,
+        "outside": 2103,
+        "sand": 1361,
+        "grass": 951,
+        "forest": 1471,
+        "rock": 2922,
+        "orange": 197,
+        "brown": 178,
+        "brown2": 98,
+        "snow": 3166,
+        "palerock": 1389,
+        "yellowgr": 598
+      }
+    },
+    "great_hyrule_forest": {
+      "pixels": 9117,
+      "terrain_pixels": {
+        "sea": 710,
+        "outside": 1099,
+        "sand": 362,
+        "grass": 1313,
+        "forest": 429,
+        "rock": 619,
+        "orange": 1916,
+        "brown": 509,
+        "brown2": 217,
+        "snow": 1317,
+        "palerock": 351,
+        "yellowgr": 275
+      }
+    },
+    "eldin": {
+      "pixels": 11817,
+      "terrain_pixels": {
+        "sea": 79,
+        "outside": 320,
+        "sand": 144,
+        "grass": 1348,
+        "forest": 68,
+        "rock": 414,
+        "orange": 4690,
+        "brown": 2137,
+        "brown2": 2093,
+        "palerock": 105,
+        "yellowgr": 419
+      }
+    },
+    "akkala": {
+      "pixels": 5043,
+      "terrain_pixels": {
+        "sea": 133,
+        "outside": 819,
+        "sand": 17,
+        "grass": 2490,
+        "forest": 19,
+        "rock": 558,
+        "orange": 117,
+        "brown": 318,
+        "brown2": 110,
+        "snow": 86,
+        "palerock": 248,
+        "yellowgr": 128
+      }
+    },
+    "lanayru": {
+      "pixels": 10624,
+      "terrain_pixels": {
+        "sea": 1177,
+        "outside": 2630,
+        "sand": 229,
+        "grass": 1586,
+        "forest": 198,
+        "rock": 2363,
+        "orange": 329,
+        "brown": 270,
+        "brown2": 116,
+        "snow": 17,
+        "palerock": 1310,
+        "yellowgr": 399
+      }
+    },
+    "necluda": {
+      "pixels": 5612,
+      "terrain_pixels": {
+        "sea": 14,
+        "outside": 1778,
+        "sand": 78,
+        "grass": 1302,
+        "forest": 97,
+        "rock": 1057,
+        "snow": 167,
+        "palerock": 986,
+        "yellowgr": 133
+      }
+    },
+    "faron": {
+      "pixels": 9789,
+      "terrain_pixels": {
+        "sea": 229,
+        "outside": 2543,
+        "sand": 92,
+        "grass": 2778,
+        "forest": 1074,
+        "rock": 1195,
+        "orange": 8,
+        "brown": 251,
+        "brown2": 3,
+        "snow": 53,
+        "palerock": 1230,
+        "yellowgr": 333
+      }
+    },
+    "hyrule_field": {
+      "pixels": 20504,
+      "terrain_pixels": {
+        "sea": 1348,
+        "outside": 3776,
+        "sand": 547,
+        "grass": 9616,
+        "forest": 1115,
+        "rock": 1279,
+        "orange": 758,
+        "brown": 301,
+        "brown2": 298,
+        "snow": 43,
+        "palerock": 594,
+        "yellowgr": 829
+      }
+    },
+    "hyrule_ridge": {
+      "pixels": 7831,
+      "terrain_pixels": {
+        "sea": 114,
+        "outside": 1816,
+        "sand": 408,
+        "grass": 2405,
+        "forest": 45,
+        "rock": 401,
+        "orange": 70,
+        "brown": 21,
+        "brown2": 2,
+        "palerock": 383,
+        "yellowgr": 2166
+      }
+    },
+    "gerudo_highlands": {
+      "pixels": 13008,
+      "terrain_pixels": {
+        "outside": 725,
+        "sand": 2168,
+        "grass": 265,
+        "forest": 211,
+        "rock": 242,
+        "orange": 3174,
+        "brown": 1590,
+        "brown2": 1389,
+        "snow": 1411,
+        "palerock": 960,
+        "yellowgr": 873
+      }
+    },
+    "gerudo_desert": {
+      "pixels": 22675,
+      "terrain_pixels": {
+        "outside": 20,
+        "sand": 17236,
+        "forest": 1,
+        "rock": 77,
+        "orange": 2298,
+        "brown": 2159,
+        "brown2": 520,
+        "snow": 1,
+        "yellowgr": 363
+      }
+    }
+  }
+}
