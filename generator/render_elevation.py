@@ -2,7 +2,16 @@
 import numpy as np
 from PIL import Image
 
-COLORS = {"deepslate_bricks": (70, 70, 80), "polished_blackstone_bricks": (50, 45, 55), "blackstone": (35, 32, 40),
+COLORS = {
+    "gray_stained_glass": (55, 60, 72),
+    "spruce_log": (70, 50, 30), "spruce_leaves": (45, 85, 50),
+    "crimson_hyphae": (120, 30, 45), "pearlescent_froglight": (245, 215, 230), "ochre_froglight": (250, 220, 120),
+    "polished_basalt": (85, 85, 90), "deepslate": (75, 75, 80), "mossy_stone_bricks": (110, 125, 100),
+    "mossy_cobblestone": (100, 120, 95), "cobblestone": (115, 115, 115), "dark_oak_log": (60, 45, 30),
+    "chiseled_stone_bricks": (130, 130, 130), "deepslate_tile_slab": (55, 55, 60), "stone_brick_wall": (120, 120, 120),
+    "stone_brick_slab": (122, 122, 122), "lantern": (230, 180, 90), "lightning_rod": (200, 120, 90),
+    "gold_block": (240, 200, 60), "red_wool": (170, 40, 40), "yellow_wool": (240, 200, 50), "dirt_path": (150, 120, 70),
+    "tuff": (110, 110, 100),"deepslate_bricks": (70, 70, 80), "polished_blackstone_bricks": (50, 45, 55), "blackstone": (35, 32, 40),
           "deepslate_tiles": (55, 55, 62), "cobbled_deepslate": (85, 85, 92), "stone_bricks": (120, 120, 120),
           "gravel": (130, 125, 120), "grass_block": (90, 170, 60), "stone": (110, 110, 110), "iron_bars": (180, 180, 190),
           "crying_obsidian": (90, 30, 140), "magma_block": (200, 80, 20), "water": (50, 90, 200), "sand": (225, 210, 150),

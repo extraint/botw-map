@@ -12,7 +12,9 @@ from PIL import Image
 
 sys.path.insert(0, os.path.dirname(__file__))
 from world_writer import World
-from castle import build_castle
+from castle import build_castle_complex
+from castle_site import shape_castle_site, plant_trees, town_paths
+import malice, ruins
 from render_elevation import elevation
 from render_3d import render_views
 
@@ -40,6 +42,7 @@ def main():
     ap.add_argument("--window", type=int, nargs=4, default=[170, 110, 310, 270], metavar=("X0", "Y0", "X1", "Y1"))
     ap.add_argument("--preview", default=None)
     ap.add_argument("--seed", type=int, default=1)
+    ap.add_argument("--dump", default=None, help="pickle the in-memory world here for quick re-rendering")
     ap.add_argument("--castle", action="store_true", help="flatten a pad and build Hyrule Castle at its landmark")
     a = ap.parse_args()
 
@@ -83,37 +86,57 @@ def main():
     if a.castle:
         lm = {l["id"]: l for l in json.load(open(os.path.join(a.data, "landmarks.json")))["landmarks"]}["hyrule_castle"]
         ccx, ccz = (lm["x"] - x0) * S, (lm["y"] - y0) * S
+        nm = lambda b: w_._id("minecraft:" + b)
+        site = shape_castle_site(top, tid, sid, nm, ccx, ccz, sea)    # tiered mount, moat, shore, road
         yy, xx = np.mgrid[0:h, 0:w]
-        dist = np.maximum(np.abs(xx - ccx), np.abs(zz := yy - ccz))  # square footprint
-        y_pad = int(np.median(top[max(0, ccz - 10):ccz + 10, max(0, ccx - 10):ccx + 10])) + 34  # castle crag (tall rocky mount)
-        inner, outer = 46, 78
-        t = np.clip((dist - inner) / (outer - inner), 0, 1)[..., None][..., 0]
-        top = np.where(dist <= inner, y_pad, np.rint(y_pad * (1 - t) + top * t)).astype(int)
-        near = dist <= 42
-        # rocky crag: stone/andesite on the slopes, gravel on the summit apron
-        crag = dist <= outer
-        rk = np.random.default_rng(3).random((h, w)) < 0.35
-        tid[crag] = w_._id("minecraft:stone"); tid[crag & rk] = w_._id("minecraft:andesite"); sid[crag] = w_._id("minecraft:stone")
-        tid[near] = w_._id("minecraft:gravel")
-        castle = (ccx, ccz, y_pad)
+        road = (np.abs(xx - ccx) <= site.road_half + 2) & (yy > ccz)
+        site.pools = malice.carpets(top, tid, nm, site, inner=site.base_r[0] + 30, outer=site.base_r[0] + 110,
+                                    protect=road)
+        town_paths(top, tid, nm, site)
+        castle = (ccx, ccz, site.summit)
     n = 0
     for cz in range((h + 15) // 16):
         for cx in range((w + 15) // 16):
             sz, sx = slice(cz * 16, cz * 16 + 16), slice(cx * 16, cx * 16 + 16)
             def pad(arr, fill):
                 b = np.full((16, 16), fill, arr.dtype); sub = arr[sz, sx]; b[:sub.shape[0], :sub.shape[1]] = sub; return b
-            w_.paint_chunk(cx, cz, pad(top, sea - 8), pad(tid, w_._id("minecraft:water")), pad(sid, w_._id("minecraft:sand")), sea)
+            rk = pad(site.rock, False) if castle else None
+            w_.paint_chunk(cx, cz, pad(top, sea - 8), pad(tid, w_._id("minecraft:water")), pad(sid, w_._id("minecraft:sand")), sea,
+                           rock=rk)
             n += 1
     print(f"window {a.window} scale {S} -> {w}x{h} blocks, {n} chunks; height {top.min()}..{top.max()}")
     if castle:
-        info = build_castle(w_, castle[0], castle[1], castle[2])
-        print("castle at", castle, info)
+        info = build_castle_complex(w_, site)
+        print("castle at", castle, {k: v for k, v in info.items()})
+        print("ruins", ruins.build_ruins(w_, site))
+        print("tier trees", plant_trees(w_, site))
+        # malice: two leaning monoliths (east/west of the keep), spikes on the pools, crawling tendrils
+        ccx, ccz = castle[0], castle[1]
+        malice.monolith(w_, site, ccx - 70, ccz + 10, 70, 6, 4, (-0.35, 0.1), seed=1)
+        malice.monolith(w_, site, ccx + 66, ccz - 6, 78, 5, 6, (0.3, -0.15), seed=2)
+        malice.spikes(w_, site, site.pools, n=45)
+        rng_m = np.random.default_rng(4); anchors = []
+        for _ in range(70):     # cliff feet and wall bases around the mount
+            t = rng_m.uniform(0, 2 * np.pi); k = int(rng_m.integers(0, 3))
+            rr = site.r(k, t) + 1
+            x, z = int(round(ccx + rr * np.cos(t))), int(round(ccz + rr * np.sin(t)))
+            if abs(x - ccx) <= site.road_half + 2 and z > ccz:
+                continue
+            anchors.append((x, site.ground(x, z) + 1, z))
+        print("tendril blocks", malice.tendrils(w_, anchors, steps=120, outward=None))
         if a.preview:
             cx_, cz_, y_ = castle; base = a.preview.rsplit(".", 1)[0]
-            box = (cx_ - 60, cx_ + 60, y_ - 4, y_ + 128, cz_ - 60, cz_ + 60)
+            box = (cx_ - 130, cx_ + 130, y_ - 40, y_ + 120, cz_ - 130, cz_ + 130)
             elevation(w_, box, "z", base + "_south.png"); elevation(w_, box, "x", base + "_east.png")
-            render_views(w_, (cx_, y_, cz_), 120, 145, base)
-        w_.spawn = (castle[0], castle[2] + 2, castle[1] + info["wall_half"] + 14)
+            bz = info["bank_z"]
+            approach = {"approach": ((cx_ + 3, site.ground(cx_, bz + 40) + 10, bz + 40), (cx_, site.summit, cz_ + 40)),
+                        "town": ((cx_ + 150, site.ground0 + 40, cz_ + 230), (cx_, site.ground0 + 20, cz_ + 120))}
+            render_views(w_, (cx_, site.ground0 + 10, cz_), 210, 190, base, dist=380, extra=approach)
+        if a.dump:
+            import pickle
+            pickle.dump({"world": w_, "site": {k: v for k, v in site.__dict__.items() if not callable(v)},
+                         "info": info}, open(a.dump, "wb"))
+        w_.spawn = (ccx, site.ground(ccx, info["bank_z"] + 6) + 2, info["bank_z"] + 6)
     print("saved chunks:", w_.save())
     # spot checks (x, y, z, block) for verifying the saved world with the real server
     pts = []
@@ -122,14 +145,14 @@ def main():
         pts.append([xx, y if y >= sea else sea, zz, nm])
     if castle:  # sample the castle volume (solid and air) straight from the model
         for _ in range(30):
-            xx = int(castle[0] + rng.integers(-60, 61)); zz = int(castle[1] + rng.integers(-60, 61))
-            yy = int(castle[2] + rng.integers(0, 130))
+            xx = int(castle[0] + rng.integers(-150, 151)); zz = int(castle[1] + rng.integers(-150, 151))
+            yy = int(castle[2] + rng.integers(-40, 130))
             pts.append([xx, yy, zz, w_.get_block(xx, yy, zz)])
     json.dump(pts, open(a.out.rstrip("/") + "_checks.json", "w"))
     if a.preview:
         col = {"grass_block": (90, 180, 60), "moss_block": (40, 110, 40), "sand": (230, 215, 150), "stone": (125, 125, 125),
                "andesite": (150, 150, 150), "terracotta": (180, 100, 70), "coarse_dirt": (120, 85, 55), "snow_block": (250, 250, 250),
-               "blackstone": (40, 35, 45), "basalt": (70, 70, 75), "red_sandstone": (190, 100, 40), "gravel": (140, 135, 130)}
+               "blackstone": (40, 35, 45), "nether_wart_block": (130, 20, 20), "crimson_nylium": (150, 30, 40), "dirt_path": (150, 120, 70), "stone_bricks": (120, 120, 120), "basalt": (70, 70, 75), "red_sandstone": (190, 100, 40), "gravel": (140, 135, 130)}
         img = np.zeros((h, w, 3), np.uint8)
         for i, nme in enumerate(w_.names):
             m = tid == i

@@ -70,14 +70,20 @@ def render(w, box, cam, target, out, size=(800, 450), fov=52, max_dist=420, step
     Image.fromarray(np.clip(col, 0, 255).reshape(H, Wd, 3).astype(np.uint8)).save(out)
 
 
-def render_views(w, centre, radius, height, out_prefix, size=(800, 450), dist=230):
+def render_views(w, centre, radius, height, out_prefix, size=(800, 450), dist=230, extra=None):
+    """Orbit views around `centre` plus optional extra {name: (cam, target)} shots."""
     cx, cy, cz = centre
-    box = (cx - radius, cx + radius, cy - 60, cy + height, cz - radius, cz + radius)
+    rb = max(radius, dist + 60)   # keep the cameras inside the box so terrain is not cut off
+    box = (cx - rb, cx + rb, cy - 60, cy + height, cz - rb, cz + rb)
     tgt = (cx, cy + height * 0.42, cz)
     views = {"south": (0, 28, 1), "southwest": (-1, 24, 1), "northeast": (1, 28, -1), "east": (1, 22, 0),
-             "crag_low": (-1, -8, 1)}
+             "aerial": (0.35, 190, 1), "west": (-1, 26, -0.3)}
+    shots = {}
     for name, (dx, dy, dz) in views.items():
         n = np.hypot(dx, dz) or 1
-        low = name == "crag_low"
-        cam = (cx + dx / n * (dist + (40 if low else 0)), cy + dy + (-20 if low else height * 0.3), cz + dz / n * (dist + (40 if low else 0)))
-        render(w, box, cam, (cx, cy - 8, cz) if low else tgt, f"{out_prefix}_3d_{name}.png", size=size)
+        shots[name] = ((cx + dx / n * dist, cy + dy + height * 0.3, cz + dz / n * dist), tgt)
+    # low view: from just above the field, looking up at the cliffs
+    shots["crag_low"] = ((cx - dist * 0.42, cy + 8, cz + dist * 0.42), (cx, cy + 30, cz))
+    shots.update(extra or {})
+    for name, (cam, target) in shots.items():
+        render(w, box, cam, target, f"{out_prefix}_3d_{name}.png", size=size, max_dist=max(420, dist + radius * 1.4))

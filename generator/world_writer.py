@@ -111,7 +111,9 @@ class World:
                     sec = ch.section(sy).reshape(16, 16, 16)  # [y][z][x]
                     sec[ly1:ly2 + 1, lz1:lz2 + 1, lx1:lx2 + 1] = bid
 
-    def paint_chunk(self, cx, cz, top, top_id, sub_id, sea_level, water="minecraft:water"):
+    def paint_chunk(self, cx, cz, top, top_id, sub_id, sea_level, water="minecraft:water", rock=None,
+                    rock_names=("minecraft:stone", "minecraft:andesite", "minecraft:stone", "minecraft:tuff",
+                                "minecraft:stone", "minecraft:cobblestone", "minecraft:andesite")):
         """Fill one chunk column-wise: bedrock, stone, 3 'sub' blocks, a surface block, water up to sea level.
 
         top, top_id, sub_id are 16x16 arrays indexed [z][x]; ids come from ``self._id``.
@@ -124,6 +126,17 @@ class World:
         col = np.where(ys == top, ti, col)
         col = np.where((ys > top) & (ys <= sea_level), self._id(water), col)
         col[0] = self._id("minecraft:bedrock")
+        if rock is not None and rock.any():
+            # layered rock strata in the stone of flagged columns (visible on cliff faces)
+            strata = np.array([self._id(n) for n in rock_names], np.uint16)
+            gx = np.arange(16)[None, None, :] + cx * 16; gz = np.arange(16)[None, :, None] + cz * 16
+            wobble = ((gx * 7 + gz * 13) % 5) // 2                      # slight tilt of the layers
+            # mottled, vertically fractured rock: blocks of 2x2 columns, 4-6 tall, with a slight
+            # horizontal layering so cliff faces read as rock rather than brick courses
+            hseed = ((gx // 2) * 73856093) ^ ((gz // 2) * 19349663)
+            band = ((ys + wobble + (hseed % 5)) // 5 * 2654435761 + hseed) % len(strata)
+            stone = (col == self._id("minecraft:stone")) & rock[None] & (ys > MIN_Y + 4)
+            col = np.where(stone, strata[band], col)
         ch = self._chunk(cx, cz)
         for k in range(N_SECTIONS):
             ch.sections[MIN_SECTION + k] = col[k * 16:(k + 1) * 16].reshape(4096).astype(np.uint16)
