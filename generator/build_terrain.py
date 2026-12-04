@@ -12,6 +12,9 @@ from PIL import Image
 
 sys.path.insert(0, os.path.dirname(__file__))
 from world_writer import World
+from castle import build_castle
+from render_elevation import elevation
+from render_3d import render_views
 
 
 def box_blur(a, r, n=2):
@@ -37,6 +40,7 @@ def main():
     ap.add_argument("--window", type=int, nargs=4, default=[170, 110, 310, 270], metavar=("X0", "Y0", "X1", "Y1"))
     ap.add_argument("--preview", default=None)
     ap.add_argument("--seed", type=int, default=1)
+    ap.add_argument("--castle", action="store_true", help="flatten a pad and build Hyrule Castle at its landmark")
     a = ap.parse_args()
 
     meta = json.load(open(os.path.join(a.data, "regions.json")))
@@ -75,6 +79,23 @@ def main():
     for ci, ri in {(c, r) for c, r in zip(tb.ravel(), rb.ravel())}:
         m = (tb == ci) & (rb == ri); t_, s_ = ids(ci, ri); tid[m] = t_; sid[m] = s_
 
+    castle = None
+    if a.castle:
+        lm = {l["id"]: l for l in json.load(open(os.path.join(a.data, "landmarks.json")))["landmarks"]}["hyrule_castle"]
+        ccx, ccz = (lm["x"] - x0) * S, (lm["y"] - y0) * S
+        yy, xx = np.mgrid[0:h, 0:w]
+        dist = np.maximum(np.abs(xx - ccx), np.abs(zz := yy - ccz))  # square footprint
+        y_pad = int(np.median(top[max(0, ccz - 10):ccz + 10, max(0, ccx - 10):ccx + 10])) + 34  # castle crag (tall rocky mount)
+        inner, outer = 46, 78
+        t = np.clip((dist - inner) / (outer - inner), 0, 1)[..., None][..., 0]
+        top = np.where(dist <= inner, y_pad, np.rint(y_pad * (1 - t) + top * t)).astype(int)
+        near = dist <= 42
+        # rocky crag: stone/andesite on the slopes, gravel on the summit apron
+        crag = dist <= outer
+        rk = np.random.default_rng(3).random((h, w)) < 0.35
+        tid[crag] = w_._id("minecraft:stone"); tid[crag & rk] = w_._id("minecraft:andesite"); sid[crag] = w_._id("minecraft:stone")
+        tid[near] = w_._id("minecraft:gravel")
+        castle = (ccx, ccz, y_pad)
     n = 0
     for cz in range((h + 15) // 16):
         for cx in range((w + 15) // 16):
@@ -84,12 +105,26 @@ def main():
             w_.paint_chunk(cx, cz, pad(top, sea - 8), pad(tid, w_._id("minecraft:water")), pad(sid, w_._id("minecraft:sand")), sea)
             n += 1
     print(f"window {a.window} scale {S} -> {w}x{h} blocks, {n} chunks; height {top.min()}..{top.max()}")
+    if castle:
+        info = build_castle(w_, castle[0], castle[1], castle[2])
+        print("castle at", castle, info)
+        if a.preview:
+            cx_, cz_, y_ = castle; base = a.preview.rsplit(".", 1)[0]
+            box = (cx_ - 60, cx_ + 60, y_ - 4, y_ + 128, cz_ - 60, cz_ + 60)
+            elevation(w_, box, "z", base + "_south.png"); elevation(w_, box, "x", base + "_east.png")
+            render_views(w_, (cx_, y_, cz_), 120, 145, base)
+        w_.spawn = (castle[0], castle[2] + 2, castle[1] + info["wall_half"] + 14)
     print("saved chunks:", w_.save())
     # spot checks (x, y, z, block) for verifying the saved world with the real server
     pts = []
     for zz, xx in rng.integers(0, [h, w], size=(12, 2)):
         zz, xx = int(zz), int(xx); y = int(top[zz, xx]); nm = w_.names[int(tid[zz, xx])] if y >= sea else "minecraft:water"
         pts.append([xx, y if y >= sea else sea, zz, nm])
+    if castle:  # sample the castle volume (solid and air) straight from the model
+        for _ in range(30):
+            xx = int(castle[0] + rng.integers(-60, 61)); zz = int(castle[1] + rng.integers(-60, 61))
+            yy = int(castle[2] + rng.integers(0, 130))
+            pts.append([xx, yy, zz, w_.get_block(xx, yy, zz)])
     json.dump(pts, open(a.out.rstrip("/") + "_checks.json", "w"))
     if a.preview:
         col = {"grass_block": (90, 180, 60), "moss_block": (40, 110, 40), "sand": (230, 215, 150), "stone": (125, 125, 125),
