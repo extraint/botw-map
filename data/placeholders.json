@@ -1,0 +1,15 @@
+{
+  "note": "Rough placeholder builds. Sizes are in blocks. A later pass replaces these with real builds.",
+  "templates": {
+    "castle_placeholder": {"pad_radius": 40, "pad_block": "stone_bricks", "wall": "sandstone", "roof": "oxidized_cut_copper", "central_tower_height": 45, "outer_wall_height": 10, "buildings": 0},
+    "village_kakariko":   {"pad_radius": 24, "pad_block": "dirt_path", "wall": "spruce_planks", "roof": "red_terracotta", "buildings": 9, "building_size": [5, 7], "height": 5},
+    "village_korok":      {"pad_radius": 20, "pad_block": "moss_block", "wall": "oak_log", "roof": "azalea_leaves", "buildings": 6, "building_size": [3, 4], "height": 4},
+    "village_goron":      {"pad_radius": 26, "pad_block": "basalt", "wall": "stone_bricks", "roof": "polished_basalt", "buildings": 8, "building_size": [6, 6], "height": 7},
+    "village_rito":       {"pad_radius": 22, "pad_block": "spruce_planks", "wall": "spruce_planks", "roof": "blue_terracotta", "buildings": 8, "building_size": [5, 5], "height": 6},
+    "village_gerudo":     {"pad_radius": 32, "pad_block": "smooth_sandstone", "wall": "cut_sandstone", "roof": "smooth_sandstone", "buildings": 14, "building_size": [6, 8], "height": 6},
+    "village_zora":       {"pad_radius": 30, "pad_block": "prismarine_bricks", "wall": "prismarine", "roof": "dark_prismarine", "buildings": 8, "building_size": [6, 6], "height": 8},
+    "village_hateno":     {"pad_radius": 28, "pad_block": "dirt_path", "wall": "white_terracotta", "roof": "brown_terracotta", "buildings": 12, "building_size": [5, 6], "height": 5},
+    "village_lurelin":    {"pad_radius": 20, "pad_block": "sand", "wall": "oak_planks", "roof": "oak_slab", "buildings": 8, "building_size": [4, 5], "height": 4},
+    "village_tarrey":     {"pad_radius": 22, "pad_block": "dirt_path", "wall": "oak_planks", "roof": "red_terracotta", "buildings": 8, "building_size": [5, 5], "height": 5}
+  }
+}

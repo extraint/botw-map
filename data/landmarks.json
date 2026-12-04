@@ -1,0 +1,16 @@
+{
+  "coordinate_space": "source-map pixels (498x401 biome map), same grid as data/masks/*.png",
+  "confidence_note": "Positions are approximate, placed from memory of the game. Verify against a labelled map before building.",
+  "landmarks": [
+    {"id": "hyrule_castle",  "name": "Hyrule Castle",  "kind": "castle",  "x": 237, "y": 160, "template": "castle_placeholder"},
+    {"id": "kakariko",       "name": "Kakariko Village","kind": "village", "x": 190, "y": 145, "template": "village_kakariko"},
+    {"id": "korok_forest",   "name": "Korok Forest",   "kind": "village", "x": 262, "y": 108, "template": "village_korok"},
+    {"id": "goron_city",     "name": "Goron City",     "kind": "village", "x": 312, "y": 98,  "template": "village_goron"},
+    {"id": "rito_village",   "name": "Rito Village",   "kind": "village", "x": 112, "y": 105, "template": "village_rito"},
+    {"id": "gerudo_town",    "name": "Gerudo Town",    "kind": "village", "x": 90,  "y": 325, "template": "village_gerudo"},
+    {"id": "zoras_domain",   "name": "Zora's Domain",  "kind": "village", "x": 385, "y": 215, "template": "village_zora"},
+    {"id": "hateno_village", "name": "Hateno Village", "kind": "village", "x": 398, "y": 288, "template": "village_hateno"},
+    {"id": "lurelin_village","name": "Lurelin Village","kind": "village", "x": 386, "y": 328, "template": "village_lurelin"},
+    {"id": "tarrey_town",    "name": "Tarrey Town",    "kind": "village", "x": 425, "y": 140, "template": "village_tarrey"}
+  ]
+}
