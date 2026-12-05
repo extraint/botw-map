@@ -114,10 +114,14 @@ class World:
 
     def paint_chunk(self, cx, cz, top, top_id, sub_id, sea_level, water="minecraft:water", rock=None,
                     rock_names=("minecraft:stone", "minecraft:andesite", "minecraft:stone", "minecraft:tuff",
-                                "minecraft:stone", "minecraft:cobblestone", "minecraft:andesite")):
-        """Fill one chunk column-wise: bedrock, stone, 3 'sub' blocks, a surface block, water up to sea level.
+                                "minecraft:stone", "minecraft:cobblestone", "minecraft:andesite"),
+                    volcanic_names=("minecraft:basalt", "minecraft:blackstone", "minecraft:basalt", "minecraft:tuff",
+                                    "minecraft:blackstone", "minecraft:smooth_basalt", "minecraft:basalt")):
+        """Fill one chunk column-wise: bedrock, stone, 3 'sub' blocks, a surface block, water up to its level.
 
         top, top_id, sub_id are 16x16 arrays indexed [z][x]; ids come from ``self._id``.
+        sea_level is a scalar, or a 16x16 array of per-column water levels (lakes above sea level;
+        0 = dry).  rock is a 16x16 array: 0/False none, True/1 grey strata, 2 volcanic (Eldin) strata.
         """
         ys = np.arange(MIN_Y, MIN_Y + HEIGHT)[:, None, None]          # [y,1,1]
         top = top.astype(int)[None]; ti = top_id[None]; si = sub_id[None]
@@ -125,7 +129,9 @@ class World:
         col[ys <= top - 4] = self._id("minecraft:stone")
         col = np.where((ys > top - 4) & (ys < top), si, col)
         col = np.where(ys == top, ti, col)
-        col = np.where((ys > top) & (ys <= sea_level), self._id(water), col)
+        lvl = np.asarray(sea_level)
+        lvl = lvl[None] if lvl.ndim == 2 else lvl
+        col = np.where((ys > top) & (ys <= lvl), self._id(water), col)
         col[0] = self._id("minecraft:bedrock")
         if rock is not None and rock.any():
             # layered rock strata in the stone of flagged columns (visible on cliff faces)
@@ -136,8 +142,11 @@ class World:
             # horizontal layering so cliff faces read as rock rather than brick courses
             hseed = ((gx // 2) * 73856093) ^ ((gz // 2) * 19349663)
             band = ((ys + wobble + (hseed % 5)) // 5 * 2654435761 + hseed) % len(strata)
-            stone = (col == self._id("minecraft:stone")) & rock[None] & (ys > MIN_Y + 4)
+            stone = (col == self._id("minecraft:stone")) & (rock > 0)[None] & (ys > MIN_Y + 4)
             col = np.where(stone, strata[band], col)
+            if (rock == 2).any():
+                vol = np.array([self._id(n) for n in volcanic_names], np.uint16)
+                col = np.where(stone & (rock == 2)[None], vol[band], col)
         ch = self._chunk(cx, cz)
         for k in range(N_SECTIONS):
             ch.sections[MIN_SECTION + k] = col[k * 16:(k + 1) * 16].reshape(4096).astype(np.uint16)

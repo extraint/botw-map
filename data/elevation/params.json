@@ -1,0 +1,18 @@
+{
+ "center_px": 512,
+ "units_per_px": 15.625,
+ "m_per_grey": 3.07,
+ "m_offset": 22,
+ "sea_m": 30,
+ "map_px": [
+  498,
+  401
+ ],
+ "map_half_extent": [
+  6000,
+  5000
+ ],
+ "lake_level_percentile": 35,
+ "lake_tolerance_m": 12,
+ "sea_clip_m": 26
+}

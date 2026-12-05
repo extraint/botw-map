@@ -84,10 +84,12 @@ def build_village(w, v, seed=3):
     return placed
 
 
-def snap_pad(top, cx, cz, r, sea, maxd=90, need=0.93, avoid=None):
+def snap_pad(top, cx, cz, r, sea, maxd=90, need=0.93, avoid=None, wl=None, relief=14):
     """Nearest spot to (cx, cz) where a disc of radius r (plus a blend margin) lies >= `need` dry and
     inside the array; landmark positions are only approximate, so villages move to dry land.
-    `avoid` = (x, z, radius) keep-out disc (e.g. the castle town) the whole pad must stay clear of."""
+    `avoid` = (x, z, radius) keep-out disc (e.g. the castle town) the whole pad must stay clear of.
+    `wl` = optional per-column water level array (real elevation: lakes sit above sea level);
+    `relief` = largest height range allowed across the pad."""
     h, w = top.shape
     m = r + 10
     best = None
@@ -101,6 +103,8 @@ def snap_pad(top, cx, cz, r, sea, maxd=90, need=0.93, avoid=None):
             zz, xx = np.mgrid[z - r:z + r + 1:3, x - r:x + r + 1:3]
             dd = np.hypot(xx - x, zz - z) <= r
             sub = top[z - r:z + r + 1:3, x - r:x + r + 1:3]
-            if (sub[dd] > sea + 2).mean() >= need and np.ptp(sub[dd]) <= 14:
+            lvl = sea if wl is None else np.maximum(wl[z - r:z + r + 1:3, x - r:x + r + 1:3], 0)
+            lvl = lvl[dd] if np.ndim(lvl) else lvl
+            if (sub[dd] > lvl + 2).mean() >= need and np.ptp(sub[dd]) <= relief:
                 return x, z
     return None

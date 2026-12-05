@@ -28,5 +28,18 @@ for (cx, cz), ch in w.chunks.items():
             hit = np.nonzero(sec == lid)[0]
             if len(hit):
                 k = int(hit[0]); leaves.append([cx * 16 + (k & 15), sy * 16 + (k >> 8), cz * 16 + ((k >> 4) & 15), "minecraft:spruce_leaves"])
-pts += list(found.values()) + leaves
-json.dump(pts, open(checks, "w")); print(len(pts), "checks;", len(found), "block types +", len(leaves), "leaf samples")
+# lakes above sea level: a surface water block and the block just above it (water on a hillside must hold)
+wid = w.names.index("minecraft:water"); lakes = []
+for (cx, cz), ch in sorted(w.chunks.items()):
+    if len(lakes) >= 12:
+        break
+    for sy, sec in ch.sections.items():
+        if sy < 5:                       # y < 80: sea and low lakes are already covered
+            continue
+        hit = np.nonzero(sec == wid)[0]
+        if len(hit):
+            k = int(hit[len(hit) // 2]); x, y, z = cx * 16 + (k & 15), sy * 16 + (k >> 8), cz * 16 + ((k >> 4) & 15)
+            lakes += [[x, y, z, "minecraft:water"], [x, y + 1, z, w.get_block(x, y + 1, z)]]
+            break
+pts += list(found.values()) + leaves + lakes
+json.dump(pts, open(checks, "w")); print(len(pts), "checks;", len(found), "block types +", len(leaves), "leaf samples +", len(lakes) // 2, "high-lake samples")

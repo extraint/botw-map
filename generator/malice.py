@@ -37,7 +37,7 @@ def carpets(top, tid, ids, site, seed=21, inner=None, outer=None, protect=None):
     zz, xx = np.mgrid[0:h, 0:w]
     d = np.hypot(xx - site.cx, zz - site.cz)
     n = 0.65 * _noise(rng, (h, w), 22) + 0.35 * _noise(rng, (h, w), 7)
-    band = (d >= inner) & (d <= outer) & (top > site.sea)
+    band = (d >= inner) & (d <= outer) & (top > site.sea) & (top <= site.ground0 + 14)   # not up the hillsides
     if protect is not None:
         band &= ~protect
     core = band & (n > 0.67)

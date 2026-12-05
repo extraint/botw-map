@@ -1,0 +1,11 @@
+{
+ "source": "ZeldaMods wiki, File:5200000000.hght.png - greyscale render of the Hyrule Main Field height map (3rd-lowest LOD), CC BY-SA 3.0",
+ "source_url": "https://zeldamods.org/wiki/File:5200000000.hght.png",
+ "image": "main_field_lod5_hght.png (1024x1024, grey = height; black lowest, white highest)",
+ "frame": "centred on the game origin; 15.625 game units per pixel (image spans X,Z = -8000..8000)",
+ "metres": "metres = 3.07*grey + 22 (fitted against 1082 object-map elevations: Koroks, shrines, towers, places; r=0.94, median abs error 19 m)",
+ "sea_m": 30,
+ "sea_note": "open ocean is clipped to grey ~0-1 (about 25 m); inland lakes sit around 130 m, Hyrule Field around 196 m",
+ "vertical_scale": "game units per block equal to the horizontal scale (12000/(498*S)), so slopes keep their real proportions",
+ "reference_elevations": "data/reference_places.json (positions); Y values are in the object map's static.json"
+}
