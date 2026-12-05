@@ -14,5 +14,6 @@ if not args:
     render_views(w, (cx, g0 + 10, cz), 210, 190, out, dist=380)
 for i in range(0, len(args), 7):
     name = args[i]; v = list(map(float, args[i + 1:i + 7]))
-    box = (cx - 450, cx + 450, g0 - 50, g0 + 200, cz - 450, cz + 450)
-    render(w, box, tuple(v[:3]), tuple(v[3:]), f"{out}_{name}.png", max_dist=600)
+    xs = [k[0] for k in w.chunks]; zs = [k[1] for k in w.chunks]     # whole built extent
+    box = (min(xs) * 16, max(xs) * 16 + 16, 40, g0 + 200, min(zs) * 16, max(zs) * 16 + 16)
+    render(w, box, tuple(v[:3]), tuple(v[3:]), f"{out}_{name}.png", max_dist=1400, step=1.0)

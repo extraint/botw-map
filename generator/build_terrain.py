@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from world_writer import World
 from castle import build_castle_complex
 from castle_site import shape_castle_site, plant_trees, town_paths
-import malice, ruins
+import malice, ruins, villages as villages_mod
 from render_elevation import elevation
 from render_3d import render_views
 
@@ -42,6 +42,7 @@ def main():
     ap.add_argument("--window", type=int, nargs=4, default=[170, 110, 310, 270], metavar=("X0", "Y0", "X1", "Y1"))
     ap.add_argument("--preview", default=None)
     ap.add_argument("--seed", type=int, default=1)
+    ap.add_argument("--villages", action="store_true", help="add rough village placeholders for landmarks inside the window")
     ap.add_argument("--dump", default=None, help="pickle the in-memory world here for quick re-rendering")
     ap.add_argument("--castle", action="store_true", help="flatten a pad and build Hyrule Castle at its landmark")
     a = ap.parse_args()
@@ -94,6 +95,21 @@ def main():
                                     protect=road)
         town_paths(top, tid, nm, site)
         castle = (ccx, ccz, site.summit)
+    vlist = []
+    if a.villages:
+        tm = json.load(open(os.path.join(a.data, "placeholders.json")))["templates"]
+        nmv = lambda b: w_._id("minecraft:" + b)
+        for l in json.load(open(os.path.join(a.data, "landmarks.json")))["landmarks"]:
+            if l["kind"] == "castle" or not l["template"].startswith("village_"):
+                continue
+            vx, vz = (l["x"] - x0) * S, (l["y"] - y0) * S
+            if not (40 <= vx < w - 40 and 40 <= vz < h - 40):
+                continue          # landmark outside this window: belongs to another region's build
+            keepout = (castle[0], castle[1], site.base_r[0] + 34 + 70 + 6) if castle else None   # castle town ring
+            spot = villages_mod.snap_pad(top, vx, vz, tm[l["template"]]["pad_radius"], sea, avoid=keepout)
+            if spot is None:
+                print("village skipped (no dry spot near):", l["name"]); continue
+            vlist.append((l["name"], villages_mod.flatten_pad(top, tid, sid, nmv, spot[0], spot[1], tm[l["template"]])))
     n = 0
     for cz in range((h + 15) // 16):
         for cx in range((w + 15) // 16):
@@ -104,6 +120,8 @@ def main():
             w_.paint_chunk(cx, cz, pad(top, sea - 8), pad(tid, w_._id("minecraft:water")), pad(sid, w_._id("minecraft:sand")), sea,
                            rock=rk)
             n += 1
+    for nm_, v in vlist:
+        print("village", nm_, (v["cx"], v["y"], v["cz"]), villages_mod.build_village(w_, v), "houses")
     print(f"window {a.window} scale {S} -> {w}x{h} blocks, {n} chunks; height {top.min()}..{top.max()}")
     if castle:
         info = build_castle_complex(w_, site)
@@ -141,8 +159,8 @@ def main():
     # spot checks (x, y, z, block) for verifying the saved world with the real server
     pts = []
     for zz, xx in rng.integers(0, [h, w], size=(12, 2)):
-        zz, xx = int(zz), int(xx); y = int(top[zz, xx]); nm = w_.names[int(tid[zz, xx])] if y >= sea else "minecraft:water"
-        pts.append([xx, y if y >= sea else sea, zz, nm])
+        zz, xx = int(zz), int(xx); y = int(top[zz, xx]); y = y if y >= sea else sea
+        pts.append([xx, y, zz, w_.get_block(xx, y, zz)])   # from the built model: castle/ruins/malice may sit on the surface
     if castle:  # sample the castle volume (solid and air) straight from the model
         for _ in range(30):
             xx = int(castle[0] + rng.integers(-150, 151)); zz = int(castle[1] + rng.integers(-150, 151))
@@ -152,7 +170,7 @@ def main():
     if a.preview:
         col = {"grass_block": (90, 180, 60), "moss_block": (40, 110, 40), "sand": (230, 215, 150), "stone": (125, 125, 125),
                "andesite": (150, 150, 150), "terracotta": (180, 100, 70), "coarse_dirt": (120, 85, 55), "snow_block": (250, 250, 250),
-               "blackstone": (40, 35, 45), "nether_wart_block": (130, 20, 20), "crimson_nylium": (150, 30, 40), "dirt_path": (150, 120, 70), "stone_bricks": (120, 120, 120), "basalt": (70, 70, 75), "red_sandstone": (190, 100, 40), "gravel": (140, 135, 130)}
+               "blackstone": (40, 35, 45), "nether_wart_block": (130, 20, 20), "crimson_nylium": (150, 30, 40), "dirt_path": (150, 120, 70), "stone_bricks": (120, 120, 120), "basalt": (70, 70, 75), "red_sandstone": (190, 100, 40), "gravel": (140, 135, 130), "cobblestone": (115, 115, 115), "dirt": (120, 85, 55), "moss_block": (40, 110, 40)}
         img = np.zeros((h, w, 3), np.uint8)
         for i, nme in enumerate(w_.names):
             m = tid == i

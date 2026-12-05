@@ -3,6 +3,12 @@ import numpy as np
 from PIL import Image
 
 COLORS = {
+    "red_terracotta": (143, 61, 46), "spruce_planks": (115, 85, 50), "oak_planks": (162, 130, 78), "oak_slab": (162, 130, 78),
+    "oak_log": (110, 85, 50), "oak_fence": (150, 120, 70), "glass_pane": (190, 215, 225), "white_terracotta": (209, 178, 161),
+    "brown_terracotta": (77, 51, 36), "blue_terracotta": (74, 59, 91), "prismarine": (99, 171, 158),
+    "prismarine_bricks": (99, 171, 158), "dark_prismarine": (51, 91, 75), "smooth_sandstone": (223, 214, 170),
+    "cut_sandstone": (216, 203, 155), "sandstone": (216, 203, 155), "oxidized_cut_copper": (82, 162, 132),
+    "azalea_leaves": (90, 120, 50), "mossy_cobblestone": (100, 120, 95),
     "gray_stained_glass": (55, 60, 72),
     "spruce_log": (70, 50, 30), "spruce_leaves": (45, 85, 50),
     "crimson_hyphae": (120, 30, 45), "pearlescent_froglight": (245, 215, 230), "ochre_froglight": (250, 220, 120),
