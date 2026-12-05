@@ -43,6 +43,7 @@ def main():
     ap.add_argument("--preview", default=None)
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--villages", action="store_true", help="add rough village placeholders for landmarks inside the window")
+    ap.add_argument("--name", default="botw_terrain", help="world name shown in the Minecraft menu")
     ap.add_argument("--dump", default=None, help="pickle the in-memory world here for quick re-rendering")
     ap.add_argument("--castle", action="store_true", help="flatten a pad and build Hyrule Castle at its landmark")
     a = ap.parse_args()
@@ -68,7 +69,7 @@ def main():
 
     tb = np.kron(ter, np.ones((S, S), int)); rb = np.kron(reg, np.ones((S, S), int))
     h, w = top.shape
-    w_ = World(a.out, name="botw_terrain", spawn=(w // 2, int(top[h // 2, w // 2]) + 2, h // 2))
+    w_ = World(a.out, name=a.name, spawn=(w // 2, int(top[h // 2, w // 2]) + 2, h // 2))
     sea = pal["sea_level"]
 
     # surface/sub block per (class, region)
