@@ -1,0 +1,202 @@
+{
+ "source": "https://objmap.zeldamods.org/game_files/map_summary/MainField/static.json (BotW object map; game data)",
+ "coordinates": "X east (+), Z south (+); map spans X -6000..6000, Z -5000..5000. px = ((X+6000)/12000*498, (Z+5000)/10000*401)",
+ "Place": {
+  "Rito": [
+   -3618,
+   -1808
+  ],
+  "Gerudo": [
+   -3835,
+   2915
+  ],
+  "Cokiri": [
+   428,
+   -2137
+  ],
+  "Goron": [
+   1685,
+   -2467
+  ],
+  "Kakariko": [
+   1806,
+   985
+  ],
+  "UMiiVillage": [
+   3965,
+   -1615
+  ],
+  "WhiteZora": [
+   3272,
+   -401
+  ],
+  "Hateno": [
+   3593,
+   2122
+  ],
+  "Taura": [
+   3009,
+   3478
+  ],
+  "RitoHatago": [
+   -3256,
+   -1758
+  ],
+  "TabantaBridgeHatago": [
+   -2932,
+   -548
+  ],
+  "GerudoHatago": [
+   -2804,
+   2226
+  ],
+  "TabantaHatago": [
+   -1655,
+   -2572
+  ],
+  "HyruleWestHatago": [
+   -1559,
+   -1799
+  ],
+  "HyruleDepthHatago": [
+   -1449,
+   1269
+  ],
+  "NorthHatelHatago": [
+   888,
+   174
+  ],
+  "RiverSideHatago": [
+   339,
+   1095
+  ],
+  "FaronHatago002": [
+   530,
+   3451
+  ],
+  "ForestHatago": [
+   1066,
+   -1142
+  ],
+  "FaronHatago000": [
+   1761,
+   1926
+  ],
+  "FaronHatago001": [
+   1552,
+   3538
+  ],
+  "DeathMountainHatago": [
+   2613,
+   -1144
+  ],
+  "TamurulHatago_02": [
+   3150,
+   -1693
+  ],
+  "TamourHatago": [
+   4228,
+   -2748
+  ],
+  "HyruleCastle": [
+   -254,
+   -611
+  ],
+  "ValleyVillage": [
+   -3852,
+   -2289
+  ],
+  "Assassin": [
+   -3592,
+   1380
+  ],
+  "Oasis": [
+   -3238,
+   2558
+  ],
+  "KingValley": [
+   -1389,
+   -2308
+  ],
+  "Mine": [
+   1644,
+   -2797
+  ],
+  "SouthMine": [
+   1658,
+   -1974
+  ]
+ },
+ "Tower": {
+  "Tower02": [
+   -3614,
+   -990
+  ],
+  "Tower03": [
+   -3666,
+   1829
+  ],
+  "Tower01": [
+   -2173,
+   -2034
+  ],
+  "Tower04": [
+   -2307,
+   2437
+  ],
+  "Tower15": [
+   -1755,
+   -774
+  ],
+  "Tower06": [
+   -789,
+   442
+  ],
+  "Tower07": [
+   -560,
+   1695
+  ],
+  "Tower09": [
+   -32,
+   2962
+  ],
+  "Tower05": [
+   884,
+   -1606
+  ],
+  "Tower08": [
+   1017,
+   1714
+  ],
+  "Tower14": [
+   1331,
+   3274
+  ],
+  "Tower10": [
+   2174,
+   -1557
+  ],
+  "Tower12": [
+   2258,
+   -109
+  ],
+  "Tower13": [
+   2736,
+   2134
+  ],
+  "Tower11": [
+   3308,
+   -1500
+  ]
+ },
+ "Labo": {
+  "HatenoLabo": [
+   3779,
+   2126
+  ],
+  "AncientLabo": [
+   4516,
+   -3165
+  ]
+ }
+}

@@ -165,6 +165,15 @@ class World:
         return Compound({"WORLD_SURFACE": pk(ws), "OCEAN_FLOOR": pk(of),
                          "MOTION_BLOCKING": pk(mb), "MOTION_BLOCKING_NO_LEAVES": pk(mb)})
 
+    @staticmethod
+    def _palette_entry(name):
+        """Palette compound for a block. Leaves are written persistent: a leaf stored with the default
+        (non-persistent, distance 7) state removes itself on its first random tick, whatever logs are near."""
+        e = Compound({"Name": String(name)})
+        if name.endswith("_leaves"):
+            e["Properties"] = Compound({"persistent": String("true"), "distance": String("1")})
+        return e
+
     def _chunk_nbt(self, cx, cz, ch, biome):
         secs = []
         for sy in range(MIN_SECTION, MIN_SECTION + N_SECTIONS):
@@ -173,7 +182,7 @@ class World:
                 bs = Compound({"palette": List[Compound]([Compound({"Name": String(AIR)})])})
             else:
                 used, inv = np.unique(arr, return_inverse=True)
-                palette = List[Compound]([Compound({"Name": String(self.names[u])}) for u in used])
+                palette = List[Compound]([self._palette_entry(self.names[u]) for u in used])
                 if len(used) == 1:
                     bs = Compound({"palette": palette})
                 else:
