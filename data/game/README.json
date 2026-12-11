@@ -1,0 +1,5 @@
+{
+ "source": "objmap.zeldamods.org game_files: maptex/base.png (in-game map texture), ecosystem/FieldMapArea.json (area polygons, rasterised), area_data.json (area name + climate). Derived from BotW game files.",
+ "frame": "3000x2500 px, 4 game units per px, x = px*4-6000, z = py*4-5000",
+ "field_areas.png": "uint16, 0 = outside the playable field, else AreaNumber+1"
+}

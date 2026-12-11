@@ -18,6 +18,7 @@ import malice, ruins, villages as villages_mod
 from render_elevation import elevation
 from render_3d import render_views
 import elevation as elev
+import game_map, trees as trees_mod
 
 
 def box_blur(a, r, n=2):
@@ -48,6 +49,9 @@ def main():
     ap.add_argument("--dump", default=None, help="pickle the in-memory world here for quick re-rendering")
     ap.add_argument("--castle", action="store_true", help="flatten a pad and build Hyrule Castle at its landmark")
     ap.add_argument("--proxy-heights", action="store_true", help="old class-based heights instead of the real height map")
+    ap.add_argument("--surface", choices=["game", "traced"], default="game",
+                    help="game: surface/water/roads/trees from BotW's own map data; traced: the hand-traced biome masks")
+    ap.add_argument("--no-trees", action="store_true")
     a = ap.parse_args()
 
     meta = json.load(open(os.path.join(a.data, "regions.json")))
@@ -72,12 +76,17 @@ def main():
         H = upsample(hsrc, S, Image.BICUBIC) + noise
         top = np.clip(np.rint(H), -60, 300).astype(int)
         wl = np.full(top.shape, sea, int)
-    else:
+    elif a.surface == "traced":
         rng = np.random.default_rng(a.seed)
         ev = elev.build_elevation(a.data, a.window, S, ter_full, land_full, T, sea, seed=a.seed)
         top, wl = ev["top"], ev["wl"]
-
-    tb = np.kron(ter, np.ones((S, S), int)); rb = np.kron(reg, np.ones((S, S), int))
+    gm = None
+    if a.surface == "game" and not a.proxy_heights:
+        rng = np.random.default_rng(a.seed)
+        gm = game_map.build(a.data, a.window, S, T, R, sea, seed=a.seed)
+        top, wl, tb, rb = gm["top"], gm["wl"], gm["cls"], gm["reg"]
+    else:
+        tb = np.kron(ter, np.ones((S, S), int)); rb = np.kron(reg, np.ones((S, S), int))
     h, w = top.shape
     w_ = World(a.out, name=a.name, spawn=(w // 2, int(max(top[h // 2, w // 2], wl[h // 2, w // 2])) + 2, h // 2))
 
@@ -129,6 +138,13 @@ def main():
     tid[top < wl - 3] = w_._id("minecraft:gravel")
     rockmask = ((steep | bare | (dry_sea & ~flat) | np.isin(tb, [rock_i, T.index("palerock"), T.index("snow")])) & ~under).astype(np.uint8)
     rockmask[(rb == R.index("eldin")) & (rockmask > 0)] = 2
+    if gm is not None:
+        # the game's roads (worn path with gravel patches) and Eldin's lava fields (magma crust)
+        rd = gm["road"] & (drop <= 1) & (top > wl)
+        pick = np.random.default_rng(a.seed + 5).random((h, w))
+        tid[rd] = w_._id("minecraft:dirt_path"); sid[rd] = w_._id("minecraft:dirt")
+        tid[rd & (pick < 0.15)] = w_._id("minecraft:gravel"); tid[rd & (pick > 0.93)] = w_._id("minecraft:coarse_dirt")
+        tid[gm["lava"]] = w_._id("minecraft:magma_block"); sid[gm["lava"]] = w_._id("minecraft:blackstone")
 
     castle = None
     if a.castle:
@@ -150,7 +166,8 @@ def main():
         road = (np.abs(xx - ccx) <= site.road_half + 2) & (yy > ccz)
         site.pools = malice.carpets(top, tid, nm, site, inner=site.base_r[0] + 30, outer=site.base_r[0] + 110,
                                     protect=road)
-        town_paths(top, tid, nm, site)
+        if gm is None:
+            town_paths(top, tid, nm, site)       # game mode: Castle Town's real streets come from the map
         castle = (ccx, ccz, site.summit)
     vlist = []
     if a.villages:
@@ -183,6 +200,14 @@ def main():
     for nm_, v in vlist:
         print("village", nm_, (v["cx"], v["y"], v["cz"]), villages_mod.build_village(w_, v), "houses")
     print(f"window {a.window} scale {S} -> {w}x{h} blocks, {n} chunks; height {top.min()}..{top.max()}")
+    if gm is not None and not a.no_trees:
+        keep = np.zeros((h, w), bool)
+        yy2, xx2 = np.mgrid[0:h, 0:w]
+        if castle:
+            keep |= np.hypot(xx2 - castle[0], yy2 - castle[1]) < site.base_r[0] + 120   # castle, moat and town
+        for _, v in vlist:
+            keep |= np.hypot(xx2 - v["cx"], yy2 - v["cz"]) < v["tmpl"]["pad_radius"] + 6
+        print("trees", trees_mod.plant(w_, top, wl, gm["forest"], gm["trees"], gm["road"], keep_out=keep, seed=a.seed))
     if castle:
         info = build_castle_complex(w_, site)
         print("castle at", castle, {k: v for k, v in info.items()})

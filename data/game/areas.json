@@ -1,0 +1,378 @@
+{
+"0": {
+"area": "GerudoHighlands",
+"climate": "GerudoFrostClimate"
+},
+"1": {
+"area": "WestHateru",
+"climate": "HateruPlainClimate"
+},
+"2": {
+"area": "TamulPlateau",
+"climate": "TamourPlainClimate"
+},
+"3": {
+"area": "HeburaMountains",
+"climate": "HebraFrostClimate"
+},
+"4": {
+"area": "GerudoHighlands",
+"climate": "GerudoPlateauClimate"
+},
+"5": {
+"area": "HeburaMountains",
+"climate": "HebraFrostClimate"
+},
+"6": {
+"area": "CentralHyrule",
+"climate": "HyrulePlainClimate"
+},
+"7": {
+"area": "EldinCanyon",
+"climate": "EldinClimateLv0"
+},
+"8": {
+"area": "HyruleForest",
+"climate": "LostWoodClimate"
+},
+"9": {
+"area": "HeburaMountains",
+"climate": "HebraFrostClimate"
+},
+"10": {
+"area": "HyliaLake",
+"climate": "HyrulePlainClimate"
+},
+"11": {
+"area": "LanayruWaterSources",
+"climate": "HateruPlainClimate"
+},
+"12": {
+"area": "CentralHyrule",
+"climate": "HyrulePlainClimate"
+},
+"13": {
+"area": "EastHateru",
+"climate": "HateruPlainClimate"
+},
+"14": {
+"area": "HyruleForest",
+"climate": "KorogForest"
+},
+"15": {
+"area": "EldinMountains",
+"climate": "NorthHyrulePlainClimate"
+},
+"16": {
+"area": "HyruleForest",
+"climate": "NorthHyrulePlainClimate"
+},
+"17": {
+"area": "EldinCanyon",
+"climate": "HyrulePlainClimate"
+},
+"18": {
+"area": "TabantaFrontier",
+"climate": "TabantaAridClimate"
+},
+"19": {
+"area": "WestHateru",
+"climate": "HateruPlainClimate"
+},
+"20": {
+"area": "TamulOutback",
+"climate": "TamourPlainClimate"
+},
+"21": {
+"area": "GerudoDesert",
+"climate": "GerudoDesertClimateLv2"
+},
+"22": {
+"area": "TamulOutback",
+"climate": "TamourPlainClimate"
+},
+"23": {
+"area": "TabantaFrontier",
+"climate": "TabantaAridClimate"
+},
+"24": {
+"area": "FironeGrassland",
+"climate": "HateruPlainClimate"
+},
+"25": {
+"area": "FironeGrassland",
+"climate": "HyrulePlainClimate"
+},
+"26": {
+"area": "CentralHyrule",
+"climate": "NorthHyrulePlainClimate"
+},
+"27": {
+"area": "TabantaFrontier",
+"climate": "HyrulePlainClimate"
+},
+"28": {
+"area": "HateruSea",
+"climate": "SouthHateruHumidTemperateClimate"
+},
+"29": {
+"area": "FironeGrassland",
+"climate": "FiloneSubtropicalClimate"
+},
+"30": {
+"area": "TamulSea",
+"climate": "TamourPlainClimate"
+},
+"31": {
+"area": "TabantaFrontier",
+"climate": "HebraFrostClimate"
+},
+"32": {
+"area": "CentralHyrule",
+"climate": "HyrulePlainClimate"
+},
+"33": {
+"area": "TamulPlateau",
+"climate": "TamourPlainClimate"
+},
+"34": {
+"area": "LanayruWaterSources",
+"climate": "ZoraTemperateClimate"
+},
+"35": {
+"area": "CentralHyrule",
+"climate": "HyrulePlainClimate"
+},
+"36": {
+"area": "FironeGrassland",
+"climate": "HateruPlainClimate"
+},
+"37": {
+"area": "HeburaMountains",
+"climate": "TabantaAridClimate"
+},
+"38": {
+"area": "LiveMountain",
+"climate": "FrostClimate"
+},
+"39": {
+"area": "HeburaMountains",
+"climate": "HebraFrostClimate"
+},
+"40": {
+"area": "GerudoDesert",
+"climate": "GerudoDesertClimateLv2"
+},
+"41": {
+"area": "CentralHyrule",
+"climate": "HyrulePlainClimate"
+},
+"42": {
+"area": "TabantaFrontier",
+"climate": "TabantaAridClimate"
+},
+"43": {
+"area": "HateruSea",
+"climate": "HateruPlainClimate"
+},
+"44": {
+"area": "DeathMountain",
+"climate": "EldinClimateLv2"
+},
+"45": {
+"area": "GerudoHighlands",
+"climate": "GerudoFrostClimate"
+},
+"46": {
+"area": "CentralHyrule",
+"climate": "HyrulePlainClimate"
+},
+"47": {
+"area": "CentralHyrule",
+"climate": "HyrulePlainClimate"
+},
+"48": {
+"area": "TabantaFrontier",
+"climate": "HebraFrostClimate"
+},
+"49": {
+"area": "WestHateru",
+"climate": "HateruPlainClimate"
+},
+"50": {
+"area": "CentralHyrule",
+"climate": "HyrulePlainClimate"
+},
+"51": {
+"area": "EldinMountains",
+"climate": "EldinClimateLv0"
+},
+"52": {
+"area": "EldinMountains",
+"climate": "NorthHyrulePlainClimate"
+},
+"53": {
+"area": "EldinMountains",
+"climate": "EldinClimateLv0"
+},
+"54": {
+"area": "TamulSea",
+"climate": "TamourPlainClimate"
+},
+"55": {
+"area": "FironeSea",
+"climate": "HateruPlainClimate"
+},
+"56": {
+"area": "TamulPlateau",
+"climate": "ZoraTemperateClimate"
+},
+"57": {
+"area": "LanayruSea",
+"climate": "HateruPlainClimate"
+},
+"58": {
+"area": "HateruSea",
+"climate": "SouthHateruHumidTemperateClimate"
+},
+"59": {
+"area": "WestHateru",
+"climate": "FiloneSubtropicalClimate"
+},
+"60": {
+"area": "HyruleForest",
+"climate": "NorthHyrulePlainClimate"
+},
+"61": {
+"area": "EastHateru",
+"climate": "SouthHateruHumidTemperateClimate"
+},
+"62": {
+"area": "EastHateru",
+"climate": "SouthHateruHumidTemperateClimate"
+},
+"63": {
+"area": "HyruleHill",
+"climate": "HyrulePlainClimate"
+},
+"64": {
+"area": "HyruleHill",
+"climate": "HyrulePlainClimate"
+},
+"65": {
+"area": "LanayruWetlands",
+"climate": "HyrulePlainClimate"
+},
+"66": {
+"area": "EldinCanyon",
+"climate": "EldinClimateLv1"
+},
+"67": {
+"area": "EldinCanyon",
+"climate": "EldinClimateLv2"
+},
+"68": {
+"area": "LanayruWaterSources",
+"climate": "ZoraTemperateClimate"
+},
+"69": {
+"area": "LanayruWetlands",
+"climate": "HyrulePlainClimate"
+},
+"70": {
+"area": "CentralHyrule",
+"climate": "HyrulePlainClimate"
+},
+"71": {
+"area": "TamulPlateau",
+"climate": "TamourPlainClimate"
+},
+"72": {
+"area": "GerudoDesert",
+"climate": "GerudoDesertClimate"
+},
+"73": {
+"area": "GerudoHighlands",
+"climate": "GerudoPlateauClimate"
+},
+"74": {
+"area": "FironeGrassland",
+"climate": "HateruPlainClimate"
+},
+"75": {
+"area": "TamulPlateau",
+"climate": "TamourPlainClimate"
+},
+"76": {
+"area": "CentralHyrule",
+"climate": "HyrulePlainClimate"
+},
+"77": {
+"area": "HyruleHill",
+"climate": "HyrulePlainClimate"
+},
+"78": {
+"area": "EastHateru",
+"climate": "HateruPlainClimate"
+},
+"79": {
+"area": "CentralHyrule",
+"climate": "HyrulePlainClimate"
+},
+"80": {
+"area": "TabantaFrontier",
+"climate": "HyrulePlainClimate"
+},
+"81": {
+"area": "HyruleHill",
+"climate": "HyrulePlainClimate"
+},
+"82": {
+"area": "CentralHyrule",
+"climate": "HyrulePlainClimate"
+},
+"83": {
+"area": "TabantaFrontier",
+"climate": "TabantaAridClimate"
+},
+"84": {
+"area": "LanayruWaterSources",
+"climate": "ZoraTemperateClimate"
+},
+"85": {
+"area": "LanayruWaterSources",
+"climate": "ZoraTemperateClimate"
+},
+"86": {
+"area": "EastHateru",
+"climate": "HateruPlainClimate"
+},
+"87": {
+"area": "GerudoDesert",
+"climate": "GerudoDesertClimate"
+},
+"88": {
+"area": "HyruleForest",
+"climate": "DarkWoodsClimat"
+},
+"89": {
+"area": "EldinMountains",
+"climate": "EldinClimateLv0"
+},
+"90": {
+"area": "FironeGrassland",
+"climate": "HateruPlainClimate"
+},
+"91": {
+"area": "EldinCanyon",
+"climate": "EldinClimateLv0"
+},
+"92": {
+"area": "EldinCanyon",
+"climate": "EldinClimateLv0"
+},
+"93": {
+"area": "WestHateru",
+"climate": "HateruPlainClimate"
+}
+}

@@ -9,7 +9,8 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(__file__))
 WANT = ["red_terracotta", "spruce_planks", "lantern", "oak_fence", "glass_pane", "pearlescent_froglight", "basalt",
-        "dirt_path", "mossy_cobblestone", "deepslate_tiles", "crimson_hyphae", "gray_stained_glass", "water"]
+        "dirt_path", "mossy_cobblestone", "deepslate_tiles", "crimson_hyphae", "gray_stained_glass", "water",
+        "oak_leaves", "oak_log", "birch_log", "jungle_leaves", "dark_oak_log", "acacia_leaves", "magma_block"]
 
 dump, checks = sys.argv[1], sys.argv[2]
 n_leaves = int(sys.argv[3]) if len(sys.argv) > 3 else 8

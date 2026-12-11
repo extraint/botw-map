@@ -3,6 +3,9 @@ import numpy as np
 from PIL import Image
 
 COLORS = {
+    "oak_leaves": (60, 120, 40), "birch_log": (215, 210, 195), "birch_leaves": (110, 150, 70), "jungle_log": (90, 70, 35),
+    "jungle_leaves": (40, 130, 30), "acacia_log": (105, 95, 85), "acacia_leaves": (95, 130, 40),
+    "dark_oak_leaves": (35, 80, 25), "podzol": (95, 65, 30),
     "smooth_basalt": (62, 62, 70), "obsidian": (22, 14, 38),
     "red_terracotta": (143, 61, 46), "spruce_planks": (115, 85, 50), "oak_planks": (162, 130, 78), "oak_slab": (162, 130, 78),
     "oak_log": (110, 85, 50), "oak_fence": (150, 120, 70), "glass_pane": (190, 215, 225), "white_terracotta": (209, 178, 161),
